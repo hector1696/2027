@@ -339,5 +339,54 @@
     }
   }
 </script>
+<!-- Reproductor de música flotante -->
+<audio id="musicaFondo" src="musica.mp3" loop></audio>
+
+<button id="btnMusica" onclick="toggleMusica()" style="
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+">🔇</button>
+
+<script>
+  const audio = document.getElementById('musicaFondo');
+  const btn = document.getElementById('btnMusica');
+  let iniciada = false;
+
+  function toggleMusica() {
+    if (audio.paused) {
+      audio.play();
+      btn.textContent = '🎵';
+    } else {
+      audio.pause();
+      btn.textContent = '🔇';
+    }
+  }
+
+  // Inicia la música automáticamente al primer toque en la pantalla
+  document.addEventListener('click', function() {
+    if (!iniciada) {
+      audio.play().then(() => {
+        btn.textContent = '🎵';
+        iniciada = true;
+      }).catch(() => {});
+    }
+  }, { once: true });
+</script>
+
 </body>
 </html>
